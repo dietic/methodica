@@ -21,12 +21,26 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+  ],
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
   title: "Methodica — Consultoría de Gestión Empresarial en Perú",
   description:
     "Diseñamos y operamos la estructura, procesos y gestión administrativa de startups y empresas de servicios en Perú. Tu equipo completo sin un departamento interno.",
+  applicationName: "Methodica",
+  category: "business",
+  manifest: "/manifest.webmanifest",
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    telephone: true,
+    email: true,
+    address: false,
+  },
   keywords: [
     "consultoría de gestión empresarial",
     "consultoría empresarial Perú",
@@ -42,7 +56,22 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Methodica" }],
   creator: "Methodica",
+  publisher: "Methodica",
   metadataBase: new URL("https://methodica.pe"),
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon.png", type: "image/png", sizes: "497x497" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "Methodica",
+    statusBarStyle: "default",
+  },
   alternates: {
     canonical: "/",
     languages: {
@@ -60,6 +89,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og-image.png",
+        type: "image/png",
         width: 1200,
         height: 630,
         alt: "Methodica — Consultoría de gestión empresarial en Perú",
@@ -92,7 +122,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="es-PE"
+      className={`${fraunces.variable} ${jetbrainsMono.variable}`}
+    >
       <body>
         {children}
         <a

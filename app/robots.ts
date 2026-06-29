@@ -7,5 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
     },
     sitemap: "https://methodica.pe/sitemap.xml",
+    host: "https://methodica.pe",
   };
 }

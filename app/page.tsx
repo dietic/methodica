@@ -9,16 +9,30 @@ const jsonLd = {
       "@id": "https://methodica.pe/#organization",
       name: "Methodica",
       url: "https://methodica.pe",
+      mainEntityOfPage: "https://methodica.pe/#webpage",
       logo: "https://methodica.pe/icon.png",
       image: "https://methodica.pe/og-image.png",
       description:
         "Consultoría de gestión empresarial para startups y empresas de servicios en Perú. Diseñamos y operamos la estructura, procesos y gestión administrativa — con respaldo contable y legal vía aliados estratégicos.",
       telephone: "+51956285469",
       email: "hola@methodica.pe",
+      priceRange: "$$",
       address: {
         "@type": "PostalAddress",
+        addressLocality: "Lima",
         addressCountry: "PE",
       },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+51956285469",
+          email: "hola@methodica.pe",
+          contactType: "sales",
+          areaServed: "PE",
+          availableLanguage: ["es"],
+          url: "https://wa.me/51956285469",
+        },
+      ],
       areaServed: {
         "@type": "Country",
         name: "Perú",
@@ -37,29 +51,68 @@ const jsonLd = {
         itemListElement: [
           {
             "@type": "Offer",
+            url: "https://methodica.pe/#servicios",
+            areaServed: {
+              "@type": "Country",
+              name: "Perú",
+            },
             itemOffered: {
               "@type": "Service",
+              "@id": "https://methodica.pe/#servicio-optimizacion-procesos",
               name: "Optimización de Procesos",
               description:
                 "Analizamos y rediseñamos tus flujos de trabajo actuales para eliminar cuellos de botella, reducir errores y maximizar la productividad de tu equipo.",
+              provider: {
+                "@id": "https://methodica.pe/#organization",
+              },
+              areaServed: {
+                "@type": "Country",
+                name: "Perú",
+              },
             },
           },
           {
             "@type": "Offer",
+            url: "https://methodica.pe/#servicios",
+            areaServed: {
+              "@type": "Country",
+              name: "Perú",
+            },
             itemOffered: {
               "@type": "Service",
+              "@id": "https://methodica.pe/#servicio-gestion-estrategica-administrativa",
               name: "Gestión Estratégica y Administrativa",
               description:
                 "Nos convertimos en tu brazo derecho administrativo. Organizamos la estructura de tu empresa, desde la gestión de proveedores hasta el control de flujos de caja.",
+              provider: {
+                "@id": "https://methodica.pe/#organization",
+              },
+              areaServed: {
+                "@type": "Country",
+                name: "Perú",
+              },
             },
           },
           {
             "@type": "Offer",
+            url: "https://methodica.pe/#servicios",
+            areaServed: {
+              "@type": "Country",
+              name: "Perú",
+            },
             itemOffered: {
               "@type": "Service",
+              "@id": "https://methodica.pe/#servicio-asesoria-contable-tributaria",
               name: "Asesoría Contable y Tributaria",
               description:
                 "A través de nuestra red de aliados estratégicos, garantizamos que tu empresa cumpla con todas las normativas tributarias de manera eficiente y puntual.",
+              provider: {
+                "@id": "https://methodica.pe/#organization",
+              },
+              areaServed: {
+                "@type": "Country",
+                name: "Perú",
+              },
             },
           },
         ],
@@ -67,9 +120,50 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
+      "@id": "https://methodica.pe/#website",
       name: "Methodica",
       url: "https://methodica.pe",
-      inLanguage: "es",
+      publisher: {
+        "@id": "https://methodica.pe/#organization",
+      },
+      inLanguage: "es-PE",
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://methodica.pe/#webpage",
+      url: "https://methodica.pe",
+      name: "Methodica — Consultoría de Gestión Empresarial en Perú",
+      description:
+        "Diseñamos y operamos la estructura, procesos y gestión administrativa de startups y empresas de servicios en Perú. Tu equipo completo sin un departamento interno.",
+      isPartOf: {
+        "@id": "https://methodica.pe/#website",
+      },
+      about: {
+        "@id": "https://methodica.pe/#organization",
+      },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: "https://methodica.pe/og-image.png",
+        width: 1200,
+        height: 630,
+      },
+      inLanguage: "es-PE",
+      potentialAction: {
+        "@type": "ContactAction",
+        target: "https://methodica.pe/#contacto",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://methodica.pe/#breadcrumbs",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Methodica",
+          item: "https://methodica.pe",
+        },
+      ],
     },
   ],
 };

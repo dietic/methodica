@@ -9,18 +9,35 @@ const INTEREST_LABELS: Record<string, string> = {
   conversar: "Quiero conversar primero",
 };
 
-export async function sendContactForm(formData: FormData) {
-  const name = formData.get("name") as string;
-  const email = formData.get("email") as string;
-  const company = formData.get("company") as string;
-  const interest = formData.get("interest") as string;
-  const message = formData.get("message") as string;
+function clean(value: FormDataEntryValue | null, maxLength: number) {
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+}
 
-  if (!name || !email || !interest) {
+function cleanSingleLine(value: FormDataEntryValue | null, maxLength: number) {
+  return clean(value, maxLength).replace(/\s+/g, " ");
+}
+
+function isValidEmail(email: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+export async function sendContactForm(formData: FormData) {
+  const website = cleanSingleLine(formData.get("website"), 200);
+  const name = cleanSingleLine(formData.get("name"), 120);
+  const email = cleanSingleLine(formData.get("email"), 254);
+  const company = cleanSingleLine(formData.get("company"), 160);
+  const interest = cleanSingleLine(formData.get("interest"), 40);
+  const message = clean(formData.get("message"), 2000);
+
+  if (website) {
+    return { success: true, ignored: true };
+  }
+
+  if (!name || !email || !isValidEmail(email) || !INTEREST_LABELS[interest]) {
     return { success: false, error: "Faltan campos requeridos." };
   }
 
-  const interestLabel = INTEREST_LABELS[interest] ?? interest;
+  const interestLabel = INTEREST_LABELS[interest];
 
   const transporter = nodemailer.createTransport({
     service: "gmail",

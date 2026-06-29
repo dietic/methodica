@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { sendGAEvent } from "@next/third-parties/google";
 import { sendContactForm } from "../actions/contact";
 
 const INTEREST_OPTIONS = [
@@ -26,6 +27,12 @@ export default function ContactForm() {
 
     if (result.success) {
       setStatus("sent");
+      if (!result.ignored) {
+        sendGAEvent("event", "generate_lead", {
+          method: "contact_form",
+          interest: String(data.get("interest") ?? ""),
+        });
+      }
       e.currentTarget.reset();
     } else {
       setStatus("error");
@@ -35,6 +42,15 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        className="contact-form__website"
+        aria-hidden="true"
+      />
+
       <div className="contact-form__field">
         <label htmlFor="cf-name" className="contact-form__label">
           Nombre

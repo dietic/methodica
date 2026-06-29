@@ -586,6 +586,15 @@ body {
   gap: 2rem;
 }
 
+.contact-form__website {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .contact-form__field {
   display: flex;
   flex-direction: column;
