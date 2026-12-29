@@ -22,8 +22,19 @@ export default function ContactForm() {
     setStatus("sending");
     setErrorMsg("");
 
-    const data = new FormData(e.currentTarget);
-    const result = await sendContactForm(data);
+    // React clears e.currentTarget once the handler awaits.
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    let result: Awaited<ReturnType<typeof sendContactForm>>;
+    try {
+      result = await sendContactForm(data);
+    } catch (err) {
+      console.error("Contact form request failed:", err);
+      setStatus("error");
+      setErrorMsg("No se pudo enviar el mensaje.");
+      return;
+    }
 
     if (result.success) {
       setStatus("sent");
@@ -33,7 +44,7 @@ export default function ContactForm() {
           interest: String(data.get("interest") ?? ""),
         });
       }
-      e.currentTarget.reset();
+      form.reset();
     } else {
       setStatus("error");
       setErrorMsg(result.error ?? "Ocurrió un error inesperado.");
