@@ -53,12 +53,13 @@ export default function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
+      {/* Spam trap. The name must not resemble a real field, or browsers autofill it and the lead is dropped. */}
       <input
         type="text"
-        name="website"
+        name="hp_check"
         tabIndex={-1}
         autoComplete="off"
-        className="contact-form__website"
+        className="contact-form__trap"
         aria-hidden="true"
       />
 

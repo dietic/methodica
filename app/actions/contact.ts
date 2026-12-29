@@ -22,14 +22,15 @@ function isValidEmail(email: string) {
 }
 
 export async function sendContactForm(formData: FormData) {
-  const website = cleanSingleLine(formData.get("website"), 200);
+  const trap = cleanSingleLine(formData.get("hp_check"), 200);
   const name = cleanSingleLine(formData.get("name"), 120);
   const email = cleanSingleLine(formData.get("email"), 254);
   const company = cleanSingleLine(formData.get("company"), 160);
   const interest = cleanSingleLine(formData.get("interest"), 40);
   const message = clean(formData.get("message"), 2000);
 
-  if (website) {
+  if (trap) {
+    console.warn("Contact form: submission dropped by spam trap");
     return { success: true, ignored: true };
   }
 
